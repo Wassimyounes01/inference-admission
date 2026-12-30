@@ -20,6 +20,18 @@ A team runs a chat window while a folder of notes is being summarized. In the de
 
 This tracks capacity within one process. Your application starts the work and must release each reservation, including after errors.
 
+## Switch from catalog tagging to translation without starving the translator
+
+A queue that fills every free slot with more of the current work can leave a different model mode waiting indefinitely during a busy import.
+
+**Worked example** — Give the gate two slots and a 1,000-token pool. Start a 300-token tagging request. Queue a 300-token translation in another mode, followed by another tag. Poll again. The snapshot should show `draining` while the first tag runs, even with a spare slot. Release the first ticket and poll. The translation gets the next turn before the new tag.
+
+**What you gain** — A continuous stream of new tags cannot extend that first batch past the waiting mode change. Follow the ticket order to verify the switch.
+
+**When to keep it simple** — One mode with a single user may need only a queue. Your application must release tickets and handle model changes.
+
+[Compare related tools](../../../genesis-suite/blob/codex/initial-release/TOOLS.md) · [Test against your current workflow](../../../genesis-suite/blob/codex/initial-release/WORKFLOWS.md)
+
 ## Watch six requests compete
 
 From the extracted folder, run the deterministic replay and tests.
