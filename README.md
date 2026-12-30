@@ -8,7 +8,19 @@
 
 **Python 3.10+** · **Standard library only** · **Thread-safe within one process**
 
-## Watch five requests compete
+## Can someone still ask a question while a batch runs?
+
+A team runs a chat window while a folder of notes is being summarized. In the demo, two background jobs use 90 of 120 tokens. The third waits. A 30-token chat can still start immediately in the reserved slot.
+
+- **Interactive editors** — Protect space for a writer's next question while older documents are processed in the background.
+- **Shared hardware** — Let a text batch finish before switching to an image workload. Later text jobs wait their turn instead of delaying the switch indefinitely.
+
+> [!TIP]
+> Run `python demo.py` and follow the changing reservations in [the six-request replay](demo.py).
+
+This tracks capacity within one process. Your application starts the work and must release each reservation, including after errors.
+
+## Watch six requests compete
 
 From the extracted folder, run the deterministic replay and tests.
 
